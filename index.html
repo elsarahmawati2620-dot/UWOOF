@@ -141,7 +141,7 @@
       text-shadow: 0 0 8px var(--lime);
     }
 
-    .nav-links a.x-link {
+    .nav-links a.buy-link {
       background: var(--lime);
       color: #0a0a0f;
       padding: 0.5rem 0.9rem;
@@ -149,10 +149,23 @@
       font-weight: bold;
     }
 
-    .nav-links a.x-link:hover {
+    .nav-links a.buy-link:hover {
       background: #fff;
       color: #000;
       box-shadow: var(--glow);
+    }
+
+    .nav-links a.x-link {
+      background: transparent;
+      color: var(--lime);
+      border: 2px solid var(--lime);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+    }
+
+    .nav-links a.x-link:hover {
+      background: rgba(184, 255, 60, 0.15);
+      box-shadow: 0 0 12px rgba(184, 255, 60, 0.3);
     }
 
     /* Mobile menu */
@@ -506,6 +519,78 @@
       letter-spacing: 1px;
     }
 
+    /* Contract Address */
+    .ca-section {
+      position: relative;
+      z-index: 1;
+      padding: 1.5rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ca-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      max-width: 620px;
+      width: 100%;
+      text-align: center;
+      transition: border-color 0.3s ease;
+    }
+
+    .ca-box:hover {
+      border-color: var(--lime);
+    }
+
+    .ca-label {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.5rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .ca-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .ca-row code {
+      font-family: 'Inter', monospace;
+      font-size: 0.8rem;
+      color: var(--lime);
+      word-break: break-all;
+      background: rgba(184, 255, 60, 0.08);
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .ca-copy {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.5rem;
+      background: var(--lime);
+      color: #0a0a0f;
+      border: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .ca-copy:hover {
+      background: #fff;
+      box-shadow: 0 0 15px rgba(184, 255, 60, 0.4);
+    }
+
+    .ca-copy.copied {
+      background: var(--cyan);
+    }
+
     /* Footer */
     footer {
       position: relative;
@@ -593,6 +678,7 @@
       <a href="#collection">Collection</a>
       <a href="#gallery">Gallery</a>
       <a href="#how">How it works</a>
+      <a href="https://utoken.gg/token/0xbc124f285d21a4d76e9f46078908c2b811adf533" target="_blank" rel="noopener" class="buy-link">Buy</a>
       <a href="https://x.com/uwoof_rh" target="_blank" rel="noopener" class="x-link">X</a>
     </div>
   </nav>
@@ -610,13 +696,24 @@
       No suits. Just woofs.
     </p>
     <div class="hero-cta">
-      <a href="#collection" class="btn btn-primary">View Collection</a>
-      <a href="https://x.com/uwoof_rh" target="_blank" rel="noopener" class="btn btn-secondary">Follow on X</a>
+      <a href="https://utoken.gg/token/0xbc124f285d21a4d76e9f46078908c2b811adf533" target="_blank" rel="noopener" class="btn btn-primary">Buy $uWOOF</a>
+      <a href="#collection" class="btn btn-secondary">View Collection</a>
     </div>
   </header>
 
   <div class="token-bar">
     $uWOOF &nbsp;•&nbsp; PIXEL WOOFS &nbsp;•&nbsp; ON-CHAIN &nbsp;•&nbsp; COMMUNITY OWNED
+  </div>
+
+  <!-- Contract Address -->
+  <div class="ca-section">
+    <div class="ca-box">
+      <span class="ca-label">CONTRACT ADDRESS</span>
+      <div class="ca-row">
+        <code id="caAddress">0xbc124f285d21a4d76e9f46078908c2b811adf533</code>
+        <button class="ca-copy" id="copyCa" title="Copy CA">Copy</button>
+      </div>
+    </div>
   </div>
 
   <section id="collection" class="reveal">
@@ -737,7 +834,8 @@
     <img src="images/logo.png" alt="uWOOF" class="footer-logo" />
     <p class="pixel" style="font-size:0.7rem; color:var(--lime); margin-bottom:0.75rem;">uWOOF</p>
     <p>$uWOOF • Pixel Woofs • Community Owned</p>
-    <p style="margin-top:1rem;">
+    <p style="margin-top:1rem; display:flex; gap:1.25rem; justify-content:center; flex-wrap:wrap;">
+      <a href="https://utoken.gg/token/0xbc124f285d21a4d76e9f46078908c2b811adf533" target="_blank" rel="noopener">Buy $uWOOF</a>
       <a href="https://x.com/uwoof_rh" target="_blank" rel="noopener">@uwoof_rh on X</a>
     </p>
     <p style="margin-top:1.5rem; font-size:0.75rem; opacity:0.6;">© 2026 uWOOF. All rights reserved. Not financial advice.</p>
@@ -778,6 +876,22 @@
       });
     }, { threshold: 0.15 });
     reveals.forEach(el => observer.observe(el));
+
+    // Copy CA
+    const copyBtn = document.getElementById('copyCa');
+    const caAddress = document.getElementById('caAddress');
+    if (copyBtn && caAddress) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(caAddress.textContent.trim()).then(() => {
+          copyBtn.textContent = 'Copied!';
+          copyBtn.classList.add('copied');
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy';
+            copyBtn.classList.remove('copied');
+          }, 2000);
+        });
+      });
+    }
   </script>
 </body>
 </html>
